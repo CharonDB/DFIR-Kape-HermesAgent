@@ -1,22 +1,21 @@
-Description: Hermes Agent SQLite databases
+Description: Hermes Agent Windows AppData
 Author: Charon De Beukelaer
-Version: 1.0
+Version: 1.2
 Id: 2ea3d184-2fb4-44e1-8981-ad9c606fdc0c
 RecreateDirectories: true
 Targets:
     -
-        Name: Hermes Agent default profile databases
+        Name: Hermes Local AppData
         Category: Apps
         Path: C:\Users\%user%\AppData\Local\Hermes\
-        FileMask: 'regex:(?i)(state|projects|kanban|shared-state)\.db(?:-wal|-shm|-journal)?'
+        Recursive: true
     -
-        Name: Hermes Agent named profile databases
+        Name: Hermes Roaming AppData
         Category: Apps
-        Path: C:\Users\%user%\AppData\Local\Hermes\profiles\*\
-        FileMask: 'regex:(?i)(state|projects|kanban|shared-state)\.db(?:-wal|-shm|-journal)?'
+        Path: C:\Users\%user%\AppData\Roaming\Hermes\
+        Recursive: true
 
 # Documentation
 # https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/session-storage.md
-# state.db stores session metadata and message history. Additional database names were observed on Windows.
-# Collect database sidecars beside their database. Use --tdd false to preserve identical files at distinct paths.
+# Collect both Hermes AppData trees. Use --tdd false to preserve identical files at distinct paths.
 
