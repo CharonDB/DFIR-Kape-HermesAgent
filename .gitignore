@@ -1,0 +1,44 @@
+# Keep evidence, working copies and tool output outside the checkout.
+/.work/
+evidence/
+acquisitions/
+captures/
+output/
+exports/
+sessions/
+prompts/
+profiles/
+*.db*
+*.sqlite*
+*-wal
+*-shm
+*-journal
+*.vhd
+*.vhdx
+*.e01
+*.zip
+*.csv
+*.jsonl
+*.log
+
+# Local configuration, credentials and Desktop state
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+auth.json
+credentials*
+secrets*
+config.yaml
+config.yml
+config.json
+active-profile.json
+backend-ownership.json
+active_profile
+
+# Deliberately named synthetic fixtures only. Review their contents before staging.
+!/tests/fixtures/synthetic-*.db
+!/tests/fixtures/synthetic-*.db-wal
+!/tests/fixtures/synthetic-*.db-shm
+!/tests/fixtures/synthetic-*.db-journal
