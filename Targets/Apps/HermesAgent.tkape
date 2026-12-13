@@ -1,6 +1,6 @@
 Description: Hermes Agent Windows AppData
 Author: Charon De Beukelaer
-Version: 1.2
+Version: 1.1
 Id: 2ea3d184-2fb4-44e1-8981-ad9c606fdc0c
 RecreateDirectories: true
 Targets:
@@ -16,6 +16,6 @@ Targets:
         Recursive: true
 
 # Documentation
-# https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/session-storage.md
+# https://hermesagent.com/docs/developer-guide/session-storage
 # Collect both Hermes AppData trees. Use --tdd false to preserve identical files at distinct paths.
 
