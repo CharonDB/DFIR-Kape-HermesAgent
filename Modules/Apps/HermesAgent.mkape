@@ -1,0 +1,11 @@
+Description: Export Hermes Agent SQLite session and message data to CSV
+Category: Apps
+Author: Charon De Beukelaer
+Version: 1.2
+Id: 7fca71c9-0249-4313-8db6-e205918d3bc7
+BinaryUrl: https://ericzimmerman.github.io/
+ExportFormat: csv
+Processors:
+  - Executable: SQLECmd\SQLECmd.exe
+    CommandLine: '-d "%sourceDirectory%" --maps "%kapeDirectory%\Modules\bin\SQLECmd" --csv "%destinationDirectory%" --hunt false --dedupe false'
+    ExportFormat: csv

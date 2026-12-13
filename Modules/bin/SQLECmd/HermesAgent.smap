@@ -1,0 +1,74 @@
+﻿Description: Hermes Agent state.db enriched message transcript
+Author: Charon De Beukelaer
+Email: hello@charond.be
+Id: 99ba7010-f296-422c-b92f-e0e271100a94
+Version: 1.0
+CSVPrefix: HermesAgent
+FileName: state.db
+IdentifyQuery: |
+  SELECT CASE WHEN
+    (SELECT count(*) FROM pragma_table_info('sessions')
+      WHERE name IN ('id', 'title', 'model', 'source', 'cwd', 'parent_session_id')) = 6
+    AND (SELECT count(*) FROM pragma_table_info('messages')
+      WHERE name IN ('id', 'session_id', 'role', 'timestamp', 'tool_call_id',
+                     'tool_name', 'effect_disposition', 'token_count', 'finish_reason', 'reasoning_details',
+                     'observed', 'active', 'compacted', '_compressed_summary', 'display_kind',
+                     'display_identity', 'display_order', 'message_uid', 'absorbed_message_uids', 'tool_call_uids',
+                     'tool_call_uid', 'content', 'tool_calls', 'reasoning', 'reasoning_content',
+                     'codex_reasoning_items', 'codex_message_items', 'platform_message_id', 'api_content', 'display_metadata')) = 30
+    THEN 1 ELSE 0 END;
+IdentifyValue: 1
+Queries:
+  - Name: Enriched message transcript
+    BaseFileName: Transcript
+    Query: |
+      WITH clock AS (
+        SELECT id, CAST(round(timestamp * 1000000) AS INTEGER) AS epoch_us
+        FROM messages
+      )
+      SELECT strftime('%Y-%m-%dT%H:%M:%S',
+                      (c.epoch_us - ((c.epoch_us % 1000000 + 1000000) % 1000000)) / 1000000,
+                      'unixepoch')
+               || printf('.%06dZ', (c.epoch_us % 1000000 + 1000000) % 1000000)
+               AS timestamp_utc,
+             s.title AS session_title,
+             m.session_id,
+             m.role,
+             m.tool_name,
+             m.tool_call_id,
+             m.timestamp,
+             s.model AS session_model,
+             s.source AS session_source,
+             s.cwd AS session_cwd,
+             parent.title AS session_parent_title,
+             m.finish_reason,
+             m.effect_disposition,
+             m.token_count,
+             m.observed,
+             m.active,
+             m.compacted,
+             m._compressed_summary,
+             m.display_order,
+             m.display_kind,
+             m.content,
+             m.tool_calls,
+             m.reasoning,
+             m.reasoning_content,
+             m.reasoning_details,
+             m.codex_reasoning_items,
+             m.codex_message_items,
+             m.api_content,
+             m.display_metadata,
+             m.id,
+             m.message_uid,
+             m.platform_message_id,
+             m.tool_call_uid,
+             m.tool_call_uids,
+             m.display_identity,
+             m.absorbed_message_uids,
+             s.parent_session_id AS session_parent_id
+      FROM messages AS m
+      JOIN clock AS c ON c.id = m.id
+      LEFT JOIN sessions AS s ON s.id = m.session_id
+      LEFT JOIN sessions AS parent ON parent.id = s.parent_session_id
+      ORDER BY m.session_id, m.timestamp, m.id;
