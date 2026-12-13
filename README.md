@@ -20,7 +20,6 @@ Hermes stores session prompts, assistant responses, tool calls and tool results 
 | [Targets/Apps/HermesAgent.tkape](Targets/Apps/HermesAgent.tkape) | KAPE collection target for Local and Roaming AppData |
 | [Modules/Apps/HermesAgent.mkape](Modules/Apps/HermesAgent.mkape) | KAPE module for transcript export |
 | [Modules/bin/SQLECmd/HermesAgent.smap](Modules/bin/SQLECmd/HermesAgent.smap) | SQLECmd identification query and transcript export map |
-| [launch.ps1](launch.ps1) | Development helper for copying the files into a KAPE installation |
 | [docs/research/2026-12-13.md](docs/research/2026-12-13.md) | Observed artifact layout and field descriptions |
 
 ## Collected artifacts
@@ -134,6 +133,7 @@ The export includes UTC timestamps, session and parent-session metadata, working
 
 - [ ] Support transcripts for named Hermes agents.
 - [ ] Add system prompts to the transcript.
+- [ ] Parse json in tool_calls column into seperate CSV fields 
 
 See [docs/research/](docs/research/) for the current research and field observations.
 
