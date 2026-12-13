@@ -1,0 +1,22 @@
+Description: Hermes Agent SQLite databases
+Author: Charon De Beukelaer
+Version: 1.0
+Id: 2ea3d184-2fb4-44e1-8981-ad9c606fdc0c
+RecreateDirectories: true
+Targets:
+    -
+        Name: Hermes Agent default profile databases
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Hermes\
+        FileMask: 'regex:(?i)(state|projects|kanban|shared-state)\.db(?:-wal|-shm|-journal)?'
+    -
+        Name: Hermes Agent named profile databases
+        Category: Apps
+        Path: C:\Users\%user%\AppData\Local\Hermes\profiles\*\
+        FileMask: 'regex:(?i)(state|projects|kanban|shared-state)\.db(?:-wal|-shm|-journal)?'
+
+# Documentation
+# https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/session-storage.md
+# state.db stores session metadata and message history. Additional database names were observed on Windows.
+# Collect database sidecars beside their database. Use --tdd false to preserve identical files at distinct paths.
+
